@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Minha Casa + Bonita – Ficha Técnica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 20px; }
+    h1 { color: #333; }
+    .card { background: #fff; padding: 16px; margin-bottom: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .campo { margin-bottom: 10px; }
+    label { display: block; margin-bottom: 4px; font-weight: bold; }
+    input[type="text"], input[type="date"], textarea, input[type="number"] {
+      width: 100%; padding: 6px; box-sizing: border-box;
+    }
+    .opcoes label { font-weight: normal; margin-right: 10px; display: inline-block; }
+    .btn-enviar {
+      background: #007bff; color: #fff; border: none;
+      padding: 10px 16px; border-radius: 4px; cursor: pointer;
+    }
+    .btn-enviar:hover { background: #0056b3; }
+    .msg { margin-top: 10px; padding: 8px; border-radius: 4px; display: none; }
+    .msg.ok { background: #d4edda; color: #155724; }
+    .msg.erro { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+
+<h1>Minha Casa + Bonita – Ficha Técnica</h1>
+
+<div class="card">
+  <h2>Identificação básica</h2>
+
+  <div class="campo">
+    <label for="tec-idDomicilio">ID do domicílio</label>
+    <input type="text" id="tec-idDomicilio">
+  </div>
+
+  <div class="campo">
+    <label for="tec-dataVisita">Data da visita</label>
+    <input type="date" id="tec-dataVisita">
+  </div>
+
+  <div class="campo">
+    <label for="tec-responsavelTecnico">Responsável técnico (nome)</label>
+    <input type="text" id="tec-responsavelTecnico">
+  </div>
+
+  <div class="campo">
+    <label for="tec-equipe">Equipe responsável (01 ou 02)</label>
+    <input type="text" id="tec-equipe">
+  </div>
+
+  <div class="campo">
+    <label>
+      <input type="checkbox" id="tec-lgpd">
+      Declaro que fui informado(a) sobre a coleta e o tratamento dos dados (LGPD).
+    </label>
+  </div>
+
+  <div class="campo">
+    <label>Situação da visita</label>
+    <div class="opcoes">
+      <label><input type="radio" name="tec-situacaoVisita" value="Realizada"> Realizada</label>
+      <label><input type="radio" name="tec-situacaoVisita" value="Morador ausente"> Morador/a ausente</label>
+      <label><input type="radio" name="tec-situacaoVisita" value="Recusou participação"> Recusou participação</label>
+      <label><input type="radio" name="tec-situacaoVisita" value="Endereço não localizado"> Endereço não localizado</label>
+      <label><input type="radio" name="tec-situacaoVisita" value="Retornar depois"> Retornar depois</label>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>1. Condições da moradia</h2>
+
+  <div class="campo">
+    <label>Material predominante</label>
+    <div class="opcoes">
+      <label><input type="radio" name="tec-materialPredominante" value="Alvenaria"> Alvenaria</label>
+      <label><input type="radio" name="tec-materialPredominante" value="Madeira"> Madeira</label>
+      <label><input type="radio" name="tec-materialPredominante" value="Misto"> Misto</label>
+      <label><input type="radio" name="tec-materialPredominante" value="Material improvisado"> Material improvisado</label>
+    </div>
+  </div>
+
+  <div class="campo">
+    <label>Número de pavimentos</label>
+    <input type="number" id="tec-numPavimentos" min="0">
+  </div>
+
+  <div class="campo">
+    <label>Total de cômodos</label>
+    <input type="number" id="tec-totalComodos" min="0">
+  </div>
+
+  <div class="campo">
+    <label>Quartos</label>
+    <input type="number" id="tec-numQuartos" min="0">
+  </div>
+
+  <div class="campo">
+    <label>Banheiros</label>
+    <input type="number" id="tec-numBanheiros" min="0">
+  </div>
+
+  <div class="campo">
+    <label>Cozinhas</label>
+    <input type="number" id="tec-numCozinhas" min="0">
+  </div>
+
+  <div class="campo">
+    <label>Quintal</label>
+    <input type="number" id="tec-quintal" min="0">
+  </div>
+
+  <div class="campo">
+    <label>Área de serviço</label>
+    <input type="number" id="tec-areaServico" min="0">
+  </div>
+
+  <div class="campo">
+    <label>Outro cômodo</label>
+    <input type="number" id="tec-outroComodo" min="0">
+  </div>
+
+  <div class="campo">
+    <label>Cobertura</label>
+    <div class="opcoes">
+      <label><input type="radio" name="tec-cobertura" value="Laje"> Laje</label>
+      <label><input type="radio" name="tec-cobertura" value="Telhado"> Telhado</label>
+      <label><input type="radio" name="tec-cobertura" value="Misto"> Misto</label>
+    </div>
+  </div>
+
+  <div class="campo">
+    <label>Existem mais de 3 pessoas no mesmo quarto?</label>
+    <div class="opcoes">
+      <label><input type="radio" name="tec-mais3Quarto" value="Sim"> Sim</label>
+      <label><input type="radio" name="tec-mais3Quarto" value="Não"> Não</label>
+    </div>
+    <label>Quantidade</label>
+    <input type="number" id="tec-qtdePessoasQuarto" min="0">
+  </div>
+
+  <div class="campo">
+    <label>Algum outro cômodo é utilizado como dormitório?</label>
+    <div class="opcoes">
+      <label><input type="radio" name="tec-outroComodoDorm" value="Sim"> Sim</label>
+      <label><input type="radio" name="tec-outroComodoDorm" value="Não"> Não</label>
+    </div>
+    <label>Qual?</label>
+    <input type="text" id="tec-qualComodoDorm">
+  </div>
+</div>
+
+<div class="card">
+  <h2>6. Observações qualitativas</h2>
+  <div class="campo">
+    <label for="tec-observacoes">Observações</label>
+    <textarea id="tec-observacoes" rows="4"></textarea>
+  </div>
+</div>
+
+<button class="btn-enviar" onclick="enviarVisitaTecnica()">Enviar ficha técnica</button>
+<div id="msg" class="msg"></div>
+
+<script>
+  const URL_APP_SCRIPT = 'https://script.google.com/macros/s/AKfycbzx7rrwybDqsdZ8lFTVpVsy0gm3uvFSzf_qXlzL4Y0KDuEjM6kRukYnnvxnZZDR_aef/exec';
+
+  function getVal(id) {
+    const el = document.getElementById(id);
+    return el ? el.value : '';
+  }
+  function getRadio(name) {
+    const el = document.querySelector('input[name="'+name+'"]:checked');
+    return el ? el.value : '';
+  }
+  function mostrarMsg(tipo, texto) {
+    const m = document.getElementById('msg');
+    m.className = 'msg ' + tipo;
+    m.textContent = texto;
+    m.style.display = 'block';
+  }
+
+  function enviarVisitaTecnica() {
+    const dados = {
+      acao: 'salvar-visita-tecnica',
+
+      ID_Domicilio: getVal('tec-idDomicilio'),
+      Data_Visita: getVal('tec-dataVisita'),
+      Responsavel_Tecnico: getVal('tec-responsavelTecnico'),
+      Equipe: getVal('tec-equipe'),
+      LGPD_Ciente: document.getElementById('tec-lgpd').checked ? 'Sim' : 'Não',
+      Situacao_Visita: getRadio('tec-situacaoVisita'),
+
+      Material_Predominante: getRadio('tec-materialPredominante'),
+      Num_Pavimentos: getVal('tec-numPavimentos'),
+      Total_Comodos: getVal('tec-totalComodos'),
+      Num_Quartos: getVal('tec-numQuartos'),
+      Num_Banheiros: getVal('tec-numBanheiros'),
+      Num_Cozinhas: getVal('tec-numCozinhas'),
+      Quintal: getVal('tec-quintal'),
+      Area_Servico: getVal('tec-areaServico'),
+      Outro_Comodo: getVal('tec-outroComodo'),
+
+      Cobertura: getRadio('tec-cobertura'),
+      Mais3Pessoas_Quarto: getRadio('tec-mais3Quarto'),
+      Qtde_Pessoas_Quarto: getVal('tec-qtdePessoasQuarto'),
+      Outro_Comodo_Dormitorio: getRadio('tec-outroComodoDorm'),
+      Qual_Comodo_Dormitorio: getVal('tec-qualComodoDorm'),
+
+      Agua_Encanada: '',
+      Frequencia_Agua: '',
+      Caixa_Dagua: '',
+      Energia_Eletrica: '',
+      Esgotamento_Sanitario: '',
+      Frequencia_Lixo: '',
+      Local_Coleta_Lixo: '',
+      Infiltracao: '',
+      Mofo_Umidade: '',
+      Rachaduras: '',
+      Risco_Eletrico: '',
+      Risco_Estrutural: '',
+      Problema_Cobertura: '',
+      Ventilacao: '',
+      Iluminacao: '',
+      Altura_Pe_Direito: '',
+      Acessibilidade_Itens: '',
+      Banheiro_Tem: '',
+      Banheiro_Qtde: '',
+      Banheiro_Uso: '',
+      Banheiro_Itens: '',
+      Banheiro_Funcionamento: '',
+      Banheiro_Problemas: '',
+      Banheiro_Acessivel: '',
+      Fachada_Visivel: '',
+      Fachada_Estado: '',
+      Fachada_Reboco: '',
+      Fachada_Pintura: '',
+      Fachada_Revestimento: '',
+      Fachada_Rachaduras: '',
+      Fachada_Infiltracao: '',
+      Fachada_PortaJanela_Danificada: '',
+      Fachada_Precisa_Reparo_Muro: '',
+      Obs_Qualitativas: getVal('tec-observacoes')
+    };
+
+    fetch(URL_APP_SCRIPT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados)
+    })
+    .then(r => r.json())
+    .then(res => {
+      if (res.ok) {
+        mostrarMsg('ok', 'Ficha técnica enviada com sucesso (linha ' + res.linha + ').');
+      } else {
+        mostrarMsg('erro', 'Erro no Apps Script: ' + res.erro);
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      mostrarMsg('erro', 'Erro de conexão com o Apps Script.');
+    });
+  }
+</script>
+
+</body>
+</html>
